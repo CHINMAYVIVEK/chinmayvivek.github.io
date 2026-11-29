@@ -47,6 +47,17 @@ test("the portfolio stays on one page and every internal link has a real target"
   );
 });
 
+test("back to top is an initially hidden icon control rather than a footer link", () => {
+  const html = home();
+  const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0];
+  assert.ok(footer);
+  assert.doesNotMatch(footer, /href="#top"|Back to top/i);
+  const controls = [...html.matchAll(/<button\b([^>]*\baria-label="Back to top"[^>]*)>([\s\S]*?)<\/button>/g)];
+  assert.equal(controls.length, 1);
+  assert.match(controls[0][1], /\bhidden(?:="")?(?=\s|$)/);
+  assert.match(controls[0][2], /<svg\b[^>]*aria-hidden="true"/);
+});
+
 test("every project card has a distinct image included in the static export", () => {
   const cards = new Map([...home().matchAll(/<article\b[^>]*\bid="project-([^" ]+)"[^>]*>([\s\S]*?)<\/article>/g)].map(([, slug, card]) => [slug, card]));
   const sources = new Set<string>();

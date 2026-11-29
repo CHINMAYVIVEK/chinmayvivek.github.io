@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
+import { BackToTop } from "@/components/BackToTop";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { defaultMetadata, jsonLd } from "@/lib/seo";
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Nav />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
+        <BackToTop />
       </body>
     </html>
   );

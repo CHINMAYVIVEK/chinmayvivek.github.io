@@ -16,7 +16,6 @@ export function Footer() {
         </div>
         <div className="footer-social">
           <SocialLinks />
-          <a className="text-link" href="#top">Back to top ↑</a>
         </div>
       </div>
     </footer>

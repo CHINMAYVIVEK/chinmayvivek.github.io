@@ -22,7 +22,7 @@ export function Nav() {
     return () => desktop.removeEventListener("change", close);
   }, []);
 
-  const current = (href: string) => href === `#${active ?? "hero"}` ? "location" as const : undefined;
+  const current = (href: string) => href === `#${active}` ? "location" as const : undefined;
 
   return (
     <header className="site-nav">

@@ -3,7 +3,7 @@ type SectionHeaderProps = {
   title: string;
   titleId?: string;
   description?: string;
-  level?: "h1" | "h2";
+  level?: "h1" | "h2" | "h3";
   centered?: boolean;
 };
 

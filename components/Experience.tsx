@@ -18,7 +18,14 @@ export function Experience() {
           ))}
         </ul>
         <section id="research" className="inline-section" aria-labelledby="lab-title">
-          <h3 id="lab-title" className="section-title">Applied Lab</h3>
+          <SectionHeader
+            eyebrow="Research & experiments"
+            title="Applied AI Lab"
+            titleId="lab-title"
+            description="How I test, adapt, and serve models before putting them to work."
+            level="h3"
+            centered
+          />
           <Research />
         </section>
       </div>

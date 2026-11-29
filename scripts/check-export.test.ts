@@ -124,22 +124,26 @@ test("Trusted by logos have accessible names without visible captions", () => {
   assert.equal(logos.replace(/<[^>]+>/g, "").trim(), "");
 });
 
-test("each technical stack area links to a relevant project on the page", () => {
+test("services and tools are visible in separately labelled homepage regions", () => {
   const html = home();
-  for (const [area, project] of [
-    ["ai-stack", "llm-system"],
-    ["product-stack", "live-class"],
-    ["cloud-stack", "ml-platform"],
-    ["systems-stack", "real-time-analytics-dashboard"],
-  ]) {
-    const track = html.match(
-      new RegExp(`<article\\b[^>]*id="${area}"[^>]*>([\\s\\S]*?)</article>`),
-    )?.[1];
-    assert.ok(
-      track?.includes(`href="#project-${project}"`),
-      `${area} must point to ${project}`,
-    );
+  const region = (id: string) => html.match(new RegExp(`<section\\b[^>]*id="${id}"[^>]*>[\\s\\S]*?</section>`))?.[0];
+  const services = region("expertise");
+  const stack = region("stack");
+  assert.ok(services, "missing Services section");
+  assert.ok(stack, "missing standalone Technical stack section");
+  assert.ok(html.indexOf(services) < html.indexOf(stack));
+  assert.match(services, /aria-labelledby="services-title"/);
+  assert.match(stack, /aria-labelledby="stack-title"/);
+  for (const tool of ["PyTorch", "Flutter", "Kubernetes", "PostgreSQL"]) {
+    assert.match(stack, new RegExp(`>${tool}</li>`));
+    assert.doesNotMatch(services, new RegExp(`>${tool}</li>`));
   }
+});
+
+test("service cards do not link to project entries", () => {
+  const services = home().match(/<section\b[^>]*id="expertise"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(services, "missing Services section");
+  assert.doesNotMatch(services, /href="#project-/);
 });
 
 test("the removed career block leaves the client logos and Applied Lab in place", () => {
@@ -147,6 +151,19 @@ test("the removed career block leaves the client logos and Applied Lab in place"
   assert.ok(!html.includes("Professional experience"));
   assert.ok(html.includes('aria-label="Companies"'));
   assert.ok(html.includes('id="research"'));
+});
+
+test("Applied AI Lab presents its research tracks and methods without opening anything", () => {
+  const lab = home().match(/<section\b[^>]*id="research"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(lab, "missing lab");
+  const tracks = [...lab.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)];
+  assert.equal(tracks.length, 3);
+  for (const [, track] of tracks) {
+    assert.match(track, /<h4\b/);
+    assert.match(track, /<ul\b[^>]*aria-label="Methods explored"/);
+    assert.ok((track.match(/<li>/g) ?? []).length >= 2);
+    assert.doesNotMatch(track, /<a\b|<button\b|\bhidden(?:="")?(?=\s|>)/);
+  }
 });
 
 test("Sumeru is the only featured project and its card omits case study notes", () => {

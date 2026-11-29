@@ -81,6 +81,15 @@ test("every project card has a distinct image included in the static export", ()
   }
 });
 
+test("the hero uses a transparent portrait included in the export", () => {
+  const hero = home().match(/<section\b[^>]*id="hero"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(hero);
+  assert.match(hero, /<img\b[^>]*src="\/assets\/img\/hero-cutout\.webp"/);
+  const portrait = readFileSync("out/assets/img/hero-cutout.webp");
+  assert.equal(portrait.toString("ascii", 8, 16), "WEBPVP8X");
+  assert.ok(portrait[20] & 0x10, "the WebP must retain its transparency channel");
+});
+
 test("the hero contains all three project statistics and the About deep link", () => {
   const html = home();
   const hero = html.match(

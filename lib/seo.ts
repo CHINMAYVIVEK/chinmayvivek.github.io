@@ -152,7 +152,11 @@ export const jsonLd = {
       author: { "@id": `${siteUrl}/#person` },
       inLanguage: "en-US",
     },
-    {
+  ],
+};
+
+export const profileJsonLd = {
+      "@context": "https://schema.org",
       "@type": "ProfilePage",
       "@id": `${siteUrl}/#profilepage`,
       url: siteUrl,
@@ -161,6 +165,4 @@ export const jsonLd = {
         "Portfolio of Chinmay Vivek: LLM systems, RAG, full-stack products, fintech ML, and cloud AI infrastructure.",
       mainEntity: { "@id": `${siteUrl}/#person` },
       isPartOf: { "@id": `${siteUrl}/#website` },
-    },
-  ],
-};
+    };

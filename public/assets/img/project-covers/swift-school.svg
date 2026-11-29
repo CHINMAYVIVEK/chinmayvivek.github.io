@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>School administration tools</title>
+  <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#88652d" stroke-opacity=".13"/></pattern></defs>
+  <path fill="#f6edd7" d="M0 0h640v360H0z"/><path fill="url(#grid)" d="M0 0h640v360H0z"/>
+  <g fill="none" stroke="#88652d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="system-ui, sans-serif" font-size="18">
+    <rect x="49" y="49" width="542" height="262" rx="19" fill="#fffcf4"/><path d="M49 98h542m-383 0v213" stroke-opacity=".6"/>
+    <g fill="#4e3c21" stroke="none"><text x="75" y="80">School administration</text><text x="72" y="145" font-size="15">Admissions</text><text x="72" y="182" font-size="15">Academics</text><text x="72" y="219" font-size="15">Fees</text><text x="72" y="256" font-size="15">Reports</text><text x="237" y="139">Academic calendar</text></g>
+    <rect x="236" y="157" width="323" height="119" rx="8" fill="#fffcf4"/><path d="M236 186h323m-323 30h323m-323 30h323m-277-89v119m46-119v119m46-119v119m46-119v119m46-119v119m46-119v119" stroke-opacity=".45"/>
+    <g fill="#d8b56f" stroke="none"><rect x="290" y="193" width="30" height="16" rx="4"/><rect x="382" y="222" width="77" height="16" rx="4"/><rect x="475" y="252" width="30" height="16" rx="4"/></g>
+  </g>
+</svg>

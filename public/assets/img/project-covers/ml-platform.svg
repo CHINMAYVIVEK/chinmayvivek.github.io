@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Kubernetes model lifecycle</title>
+  <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#426853" stroke-opacity=".13"/></pattern></defs>
+  <path fill="#e6f0e7" d="M0 0h640v360H0z"/><path fill="url(#grid)" d="M0 0h640v360H0z"/>
+  <g fill="none" stroke="#426853" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="system-ui, sans-serif" font-size="18">
+    <rect x="49" y="53" width="542" height="253" rx="20" fill="#f9fcf8"/>
+    <path d="M49 98h542m-44 55h-34m-169 0h-48m-169 0h-28m12 77h373m-368 0v-45m365 44v-43" stroke-opacity=".68"/>
+    <g fill="#426853" stroke="none"><circle cx="69" cy="77" r="3"/><circle cx="81" cy="77" r="3"/><circle cx="93" cy="77" r="3"/><text x="113" y="83" font-size="16">Kubernetes cluster</text></g>
+    <g fill="#e6f0e7"><rect x="71" y="121" width="145" height="69" rx="10"/><rect x="248" y="121" width="145" height="69" rx="10"/><rect x="425" y="121" width="145" height="69" rx="10"/><rect x="230" y="211" width="180" height="55" rx="10"/></g>
+    <g fill="#243c2e" stroke="none" text-anchor="middle"><text x="143" y="163">Training job</text><text x="320" y="163">Model registry</text><text x="497" y="163">Deployment</text><text x="320" y="245">Monitoring</text></g>
+  </g>
+</svg>

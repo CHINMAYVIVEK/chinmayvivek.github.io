@@ -1,59 +1,33 @@
-"use client";
-
-import { useState } from "react";
-import { timeline } from "@/data/timeline";
-import type { TimelineEntry } from "@/data/types";
+import Image from "next/image";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-
-function CompanyMark({ item }: { item: TimelineEntry }) {
-  const [failed, setFailed] = useState(false);
-  const initials = item.company
-    .split(/\s+/)
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-
-  if (!item.logo || failed) {
-    return (
-      <span className="company-logo__monogram" aria-hidden>
-        {initials}
-      </span>
-    );
-  }
-
-  return (
-    <img
-      src={item.logo}
-      alt=""
-      className="company-logo__img"
-      onError={() => setFailed(true)}
-      loading="lazy"
-      decoding="async"
-    />
-  );
-}
+import { timeline } from "@/data/timeline";
+import { Research } from "@/components/Research";
 
 export function Experience() {
   return (
-    <section id="experience" className="site-section">
+    <section id="experience" className="site-section clients-section" aria-labelledby="clients-title">
       <div className="site-container">
-        <SectionHeader
-          eyebrow="Trusted by"
-          title="Trusted"
-          titleAccent="by"
-          description="Product and platform teams across security, AI, fintech, and consumer — contract and full-time."
-        />
-
-        <ul className="company-strip" aria-label="Trusted by">
-          {timeline.map((item) => (
-            <li key={item.id} className="company-logo" aria-label={item.company}>
-              <div className="company-logo__mark" aria-hidden>
-                <CompanyMark item={item} />
+        <SectionHeader eyebrow="Client teams" title="Trusted by" titleId="clients-title" centered />
+        <ul className="company-strip" aria-label="Companies">
+          {timeline.map(({ company, id, logo }) => (
+            <li className="company-tile" key={id}>
+              <div className="company-tile__mark">
+                {logo ? <Image src={logo} alt={company} width={176} height={56} /> : company}
               </div>
             </li>
           ))}
         </ul>
+        <section id="research" className="inline-section" aria-labelledby="lab-title">
+          <SectionHeader
+            eyebrow="Research & experiments"
+            title="Applied AI Lab"
+            titleId="lab-title"
+            description="How I test, adapt, and serve models before putting them to work."
+            level="h3"
+            centered
+          />
+          <Research />
+        </section>
       </div>
     </section>
   );

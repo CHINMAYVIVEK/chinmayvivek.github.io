@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Mobile field capture and sync</title>
+  <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#695781" stroke-opacity=".13"/></pattern></defs>
+  <path fill="#eee8f5" d="M0 0h640v360H0z"/><path fill="url(#grid)" d="M0 0h640v360H0z"/>
+  <g fill="none" stroke="#695781" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="system-ui, sans-serif" font-size="18">
+    <path d="M189 56 479 294m-289 0L467 56" stroke-opacity=".23"/>
+    <rect x="110" y="44" width="176" height="271" rx="24" fill="#fffaff"/><rect x="354" y="44" width="176" height="271" rx="24" fill="#fffaff"/>
+    <path d="M177 60h41m204 0h41" stroke-width="4"/>
+    <g fill="#3b2d4e" stroke="none"><text x="131" y="105">Field capture</text><text x="375" y="105">Sync queue</text></g>
+    <g fill="#eee8f5" stroke="none"><rect x="131" y="125" width="134" height="63" rx="9"/><rect x="131" y="200" width="134" height="23" rx="7"/><rect x="131" y="231" width="134" height="23" rx="7"/><rect x="375" y="125" width="134" height="39" rx="8"/><rect x="375" y="174" width="134" height="39" rx="8"/><rect x="375" y="223" width="134" height="39" rx="8"/></g>
+    <path d="M181 146h33v22h-33zm10 0 3-5h9l4 5m-4 11a5 5 0 1 1-10 0 5 5 0 1 1 10 0m191-12 6 6 9-10m-15 54 6 6 9-10m-16 50h18m-98-65h42m-10-8 10 8-10 8"/>
+  </g>
+</svg>

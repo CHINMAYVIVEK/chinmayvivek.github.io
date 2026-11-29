@@ -4,23 +4,23 @@ import type { Project } from "./types";
 export const projects: Project[] = [
   {
     id: "sumeru",
+    featured: true,
     title: "Sumeru",
     description:
-      "An open-source, modular ERP framework in Go. Every business function — contacts, products, CRM, sales, invoicing — is an addon: a folder with a manifest, Go models, and XML. The kernel discovers it, resolves dependencies, creates tables, and wires menus. PostgreSQL underneath, server-rendered HTML on top — no front-end build step.",
+      "An open-source ERP framework in Go. Sales, invoicing, and CRM each live in their own add-on. The kernel reads the manifests, resolves dependencies, and creates the PostgreSQL tables and menus. Pages are rendered on the server, so there’s no front-end build step.",
     outcomes: [
       "Deployment is a copy: one Go binary beside Postgres — no workers, brokers, or upgrade theatre",
       "Customise without forking core — three tiers (framework, standard addons, your workspace)",
       "Plain Postgres tables you can query; events, ACLs, JSON-RPC, and multi-company built into the kernel",
     ],
-    featured: true,
     category: ["enterprise"],
     image: {
       icon: "sumeru",
       src: "/assets/img/sumeru-og.webp",
+      alt: "Sumeru: modular ERP framework in Go",
     },
     tag: { text: "ERP" },
-    theme: { header: "#1a3f4a", fg: "#f0f5f6" },
-    technologies: ["Go", "PostgreSQL", "XML", "Open Source"],
+    technologies: ["Go", "PostgreSQL", "XML"],
     links: {
       demo: links.sumeruDemo,
       github: links.sumeruGithub,
@@ -30,114 +30,19 @@ export const projects: Project[] = [
     id: "sentinel-vision",
     title: "SentinelVision",
     description:
-      "Real-time person and object tracking for production vision pipelines, built for speed and reliability in Rust.",
-    outcomes: [
-      "Low-latency multi-object tracking with OpenCV and ONNX",
-      "SORT-based association for stable identity across frames",
-      "Deployable core for enterprise surveillance and analytics",
-    ],
+      "Real-time person and object tracking in video, written in Rust.",
     category: ["enterprise", "ai"],
     image: {
       icon: "sentinel-vision",
-      src: links.sentinelCover,
+      src: "/assets/img/sentinel-vision.webp",
+      alt: "SentinelVision detection result with bounding boxes and tracking labels",
     },
     tag: { text: "Computer Vision" },
-    theme: { header: "#3d4a5c", fg: "#f2f4f7" },
     technologies: ["Rust", "OpenCV", "ONNX", "SORT"],
     links: {
       demo: links.sentinelDemo,
       github: links.sentinelGithub,
     },
-  },
-  {
-    id: "trading-platform",
-    title: "AI-Powered Trading Platform",
-    description:
-      "Algorithmic trading stack with ML market signals, FastAPI services, and Redis for fintech automation.",
-    category: ["fintech", "ai"],
-    image: { icon: "trading" },
-    tag: { text: "FinTech AI" },
-    theme: { header: "#1c4d5c" },
-    technologies: ["Python", "TensorFlow", "FastAPI", "Redis"],
-    links: { demo: "#", github: "#" },
-  },
-  {
-    id: "risk-assessment",
-    title: "ML Risk Assessment System",
-    description:
-      "Credit scoring and fraud detection service for banking workflows, from model inference to containerized delivery.",
-    category: ["fintech", "enterprise"],
-    image: { icon: "risk" },
-    tag: { text: "FinTech" },
-    theme: { header: "#3d4f3a", fg: "#f4f6f0" },
-    technologies: ["Rust", "scikit-learn", "PostgreSQL", "Docker"],
-    links: { demo: "#", github: "#" },
-  },
-  {
-    id: "mobile-suite",
-    title: "Enterprise Mobile Suite",
-    description:
-      "Cross-platform field app for data capture and analytics with Flutter, Firebase, and GraphQL.",
-    category: ["enterprise"],
-    image: { icon: "mobile" },
-    tag: { text: "Full Stack" },
-    theme: { header: "var(--ink)" },
-    technologies: ["Flutter", "Dart", "Firebase", "GraphQL"],
-    links: { demo: "#", github: "#" },
-  },
-  {
-    id: "llm-system",
-    title: "Advanced LLM System",
-    description:
-      "Custom LLM training and serving stack for enterprise NLP and generative AI workloads on AWS.",
-    category: ["ai"],
-    image: {
-      icon: "llm",
-      src: links.llmCover,
-    },
-    tag: { text: "Generative AI" },
-    theme: { header: "#2a3f6e", fg: "#f0f2f8" },
-    technologies: ["Python", "PyTorch", "CUDA", "AWS"],
-    links: { demo: "#", github: "#" },
-  },
-  {
-    id: "ml-platform",
-    title: "Cloud-Native ML Platform",
-    description:
-      "Kubernetes ML platform for automated training, deployment, and monitoring with Go, MLflow, and Terraform.",
-    category: ["enterprise"],
-    image: { icon: "cloudMl" },
-    tag: { text: "MLOps" },
-    theme: { header: "#1a4d5c" },
-    technologies: ["Go", "Kubernetes", "MLflow", "Terraform"],
-    links: { demo: "#", github: "#" },
-  },
-  {
-    id: "crypto-trading-bot",
-    title: "Crypto Trading Bot",
-    description:
-      "Automated crypto trading bot in Go with real-time market analysis, PostgreSQL, and Redis.",
-    category: ["fintech"],
-    image: { icon: "crypto" },
-    tag: { text: "FinTech" },
-    theme: { header: "#5c3d2e", fg: "#faf3ee" },
-    technologies: ["Go", "Docker", "PostgreSQL", "Redis"],
-    links: { demo: "#", github: "#" },
-  },
-  {
-    id: "real-time-analytics-dashboard",
-    title: "Real-time Analytics Dashboard",
-    description:
-      "Streaming analytics dashboard in Rust and Next.js for live operational visibility.",
-    category: ["enterprise"],
-    image: {
-      icon: "analytics",
-      src: links.analyticsCover,
-    },
-    tag: { text: "Full Stack" },
-    theme: { header: "#3d4a5c", fg: "#f2f4f7" },
-    technologies: ["Rust", "Next.js", "PostgreSQL", "Redis"],
-    links: { demo: "#", github: "#" },
   },
   {
     id: "live-class",
@@ -147,10 +52,10 @@ export const projects: Project[] = [
     category: ["enterprise"],
     image: {
       icon: "lms",
-      src: links.liveClassCover,
+      src: "/assets/img/live-class.webp",
+      alt: "Live Class learning management system interface",
     },
     tag: { text: "Full Stack" },
-    theme: { header: "#2d5a68" },
     technologies: ["Go", "Docker", "PostgreSQL", "HTMX"],
     links: {
       demo: links.liveClassDemo,
@@ -158,18 +63,126 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "llm-system",
+    title: "LLM Training & Serving",
+    description:
+      "A PyTorch stack for training language models and serving them on AWS.",
+    category: ["ai"],
+    image: {
+      icon: "llm",
+      src: "/assets/img/project-covers/llm-system.svg",
+      alt: "Training and serving pipeline from data to model API",
+    },
+    tag: { text: "Generative AI" },
+    technologies: ["Python", "PyTorch", "CUDA", "AWS"],
+    links: { demo: "#", github: "#" },
+  },
+  {
+    id: "ml-platform",
+    title: "ML Platform on Kubernetes",
+    description:
+      "Automates model training, deployment, and monitoring with MLflow and Terraform.",
+    category: ["enterprise"],
+    image: {
+      icon: "cloudMl",
+      src: "/assets/img/project-covers/ml-platform.svg",
+      alt: "Kubernetes cluster diagram with training, model registry, deployment, and monitoring",
+    },
+    tag: { text: "MLOps" },
+    technologies: ["Go", "Kubernetes", "MLflow", "Terraform"],
+    links: { demo: "#", github: "#" },
+  },
+  {
+    id: "risk-assessment",
+    title: "ML Risk Assessment System",
+    description:
+      "Credit scoring and fraud detection service for banking workflows, from model inference to containerized delivery.",
+    category: ["fintech", "enterprise"],
+    image: {
+      icon: "risk",
+      src: "/assets/img/project-covers/risk-assessment.svg",
+      alt: "Risk review panel with model signals and a review flag",
+    },
+    tag: { text: "FinTech" },
+    technologies: ["Rust", "scikit-learn", "PostgreSQL", "Docker"],
+    links: { demo: "#", github: "#" },
+  },
+  {
+    id: "mobile-suite",
+    title: "Enterprise Mobile Suite",
+    description:
+      "Cross-platform field app for data capture and analytics with Flutter, Firebase, and GraphQL.",
+    category: ["enterprise"],
+    image: {
+      icon: "mobile",
+      src: "/assets/img/project-covers/mobile-suite.svg",
+      alt: "Two mobile screens for field capture and a sync queue",
+    },
+    tag: { text: "Full Stack" },
+    technologies: ["Flutter", "Dart", "Firebase", "GraphQL"],
+    links: { demo: "#", github: "#" },
+  },
+  {
     id: "swift-school",
     title: "Swift School",
     description:
       "School administration system for admissions, academics, fees, and reporting on Go and PostgreSQL.",
     category: ["enterprise"],
-    image: { icon: "school" },
+    image: {
+      icon: "school",
+      src: "/assets/img/project-covers/swift-school.svg",
+      alt: "School administration dashboard with an academic calendar",
+    },
     tag: { text: "Full Stack" },
-    theme: { header: "#4a4458", fg: "#f5f3f8" },
     technologies: ["Go", "Docker", "PostgreSQL"],
     links: {
       demo: links.swiftSchoolDemo,
       github: links.swiftSchoolGithub,
     },
+  },
+  {
+    id: "real-time-analytics-dashboard",
+    title: "Real-time Analytics Dashboard",
+    description:
+      "A Rust streaming backend and Next.js dashboard for live operational metrics.",
+    category: ["enterprise"],
+    image: {
+      icon: "analytics",
+      src: "/assets/img/project-covers/real-time-analytics-dashboard.svg",
+      alt: "Operational dashboard with an event stream chart and service indicators",
+    },
+    tag: { text: "Full Stack" },
+    technologies: ["Rust", "Next.js", "PostgreSQL", "Redis"],
+    links: { demo: "#", github: "#" },
+  },
+  {
+    id: "trading-platform",
+    title: "Algorithmic Trading Platform",
+    description:
+      "Market signals generated by ML models and served through FastAPI and Redis.",
+    category: ["fintech", "ai"],
+    image: {
+      icon: "trading",
+      src: "/assets/img/project-covers/trading-platform.svg",
+      alt: "Market signal chart and signal feed",
+    },
+    tag: { text: "FinTech AI" },
+    technologies: ["Python", "TensorFlow", "FastAPI", "Redis"],
+    links: { demo: "#", github: "#" },
+  },
+  {
+    id: "crypto-trading-bot",
+    title: "Crypto Trading Bot",
+    description:
+      "Automated crypto trading bot in Go with real-time market analysis, PostgreSQL, and Redis.",
+    category: ["fintech"],
+    image: {
+      icon: "crypto",
+      src: "/assets/img/project-covers/crypto-trading-bot.svg",
+      alt: "Workflow connecting a market feed, Go bot, and execution",
+    },
+    tag: { text: "FinTech" },
+    technologies: ["Go", "Docker", "PostgreSQL", "Redis"],
+    links: { demo: "#", github: "#" },
   },
 ];

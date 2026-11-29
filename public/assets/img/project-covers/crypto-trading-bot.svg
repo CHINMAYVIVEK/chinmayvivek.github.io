@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Crypto bot workflow illustration</title>
+  <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#99653e" stroke-opacity=".13"/></pattern></defs>
+  <path fill="#f8eadb" d="M0 0h640v360H0z"/><path fill="url(#grid)" d="M0 0h640v360H0z"/>
+  <g fill="none" stroke="#99653e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="system-ui, sans-serif" font-size="18">
+    <path d="M189 178h39m-8-7 8 7-8 7m193-7h38m-8-7 8 7-8 7m49 56v34H137v-36" stroke-opacity=".65"/>
+    <g fill="#fffaf4"><rect x="50" y="118" width="139" height="121" rx="15"/><rect x="228" y="85" width="185" height="186" rx="18"/><rect x="451" y="118" width="139" height="121" rx="15"/></g>
+    <path d="m75 176 20-13 18 8 21-24 30 6m118-16 18 13-18 13m29 1h33m139-4 11 11 28-28m-47-5v42h41" stroke-width="3"/>
+    <g fill="#52351e" stroke="none" text-anchor="middle"><text x="119" y="211">Market feed</text><text x="320" y="208">Go bot</text><text x="520" y="211">Execution</text></g>
+  </g>
+</svg>

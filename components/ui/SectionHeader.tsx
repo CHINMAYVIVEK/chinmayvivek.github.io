@@ -1,32 +1,21 @@
 type SectionHeaderProps = {
   eyebrow: string;
   title: string;
-  titleAccent?: string;
+  titleId?: string;
   description?: string;
+  level?: "h1" | "h2" | "h3";
+  centered?: boolean;
 };
 
-export function SectionHeader({
-  eyebrow,
-  title,
-  titleAccent,
-  description,
-}: SectionHeaderProps) {
+export function SectionHeader({ eyebrow, title, titleId, description, level: Heading = "h2", centered }: SectionHeaderProps) {
   return (
-    <header className="site-section-header site-section-header--center">
-      <div className="site-eyebrow">
-        <span className="site-eyebrow__line" aria-hidden />
-        <span>{eyebrow}</span>
-      </div>
-      <h2 className="site-heading font-display">
+    <header className={`section-heading${centered ? " section-heading--center" : ""}`}>
+      <p className="eyebrow">{eyebrow}</p>
+      <Heading id={titleId} className="section-title">
         {title}
-        {titleAccent ? (
-          <>
-            {" "}
-            <span className="site-heading__accent">{titleAccent}</span>
-          </>
-        ) : null}
-      </h2>
-      {description ? <p className="site-section-header__desc">{description}</p> : null}
+        {centered && <svg className="heading-spark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9 8 3m2 11 9-7m-8 13 10-2" /></svg>}
+      </Heading>
+      {description && <p className="lead">{description}</p>}
     </header>
   );
 }

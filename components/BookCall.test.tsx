@@ -11,6 +11,7 @@ test("each Book a call CTA targets the configured Cal.com popup", () => {
     <>
       <Nav />
       <Hero />
+      <Contact />
     </>,
   );
   const triggers = [
@@ -21,8 +22,8 @@ test("each Book a call CTA targets the configured Cal.com popup", () => {
 
   assert.equal(
     triggers.length,
-    3,
-    "expected desktop nav, mobile nav, and hero triggers",
+    4,
+    "expected desktop nav, mobile nav, hero, and contact banner triggers",
   );
   for (const [, attributes] of triggers) {
     assert.ok(
@@ -38,8 +39,9 @@ test("each Book a call CTA targets the configured Cal.com popup", () => {
   }
 });
 
-test("the contact section has a named region for the inline booking calendar", () => {
+test("the contact banner no longer renders a separate social list or inline calendar", () => {
   const html = renderToStaticMarkup(<Contact />);
 
-  assert.match(html, /<section\b[^>]*aria-label="Book a call"/);
+  assert.ok(!html.includes("Find me online"));
+  assert.ok(!/<section\b[^>]*aria-label="Book a call"/.test(html));
 });

@@ -1,2 +1,2 @@
-/** Hero portrait — local WebP from compress:images (public/assets/img/hero-bg.jpg → .webp) */
-export const heroImage = { webp: "/assets/img/hero-bg.webp" };
+/** Transparent crop of the original portrait in public/assets/img/hero-bg.jpg. */
+export const heroImage = { webp: "/assets/img/hero-cutout.webp", width: 610, height: 862 };

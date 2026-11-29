@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Credit risk and fraud review</title>
+  <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#9a5747" stroke-opacity=".13"/></pattern></defs>
+  <path fill="#f6e9e1" d="M0 0h640v360H0z"/><path fill="url(#grid)" d="M0 0h640v360H0z"/>
+  <g fill="none" stroke="#9a5747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="system-ui, sans-serif" font-size="18">
+    <rect x="53" y="51" width="534" height="258" rx="19" fill="#fffaf6"/><path d="M53 96h534m324 1v211" stroke-opacity=".6"/>
+    <g fill="#583129" stroke="none"><text x="77" y="81">Risk review</text><text x="87" y="129">Model signals</text><text x="411" y="260">Flag for review</text></g>
+    <g fill="#f1dfd4" stroke="none"><rect x="87" y="155" width="245" height="13" rx="6"/><rect x="87" y="193" width="245" height="13" rx="6"/><rect x="87" y="231" width="245" height="13" rx="6"/></g>
+    <g fill="#b7745f" stroke="none"><rect x="87" y="155" width="174" height="13" rx="6"/><rect x="87" y="193" width="122" height="13" rx="6"/><rect x="87" y="231" width="195" height="13" rx="6"/></g>
+    <path d="M482 121c14 12 32 15 48 18v35c0 23-25 43-48 52-23-9-48-29-48-52v-35c16-3 34-6 48-18Z" fill="#f6e9e1"/><path d="M482 149v27m0 12v2" stroke-width="5"/>
+  </g>
+</svg>

@@ -10,15 +10,16 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     <button
       type="button"
       onClick={toggleTheme}
-      className={`site-theme-toggle ${className}`.trim()}
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      className={`icon-button theme-toggle ${className}`.trim()}
+      aria-label="Dark theme"
+      aria-pressed={isDark}
       title={isDark ? "Light theme" : "Dark theme"}
       suppressHydrationWarning
     >
       {!ready ? (
-        <span className="block h-4 w-4" aria-hidden />
+        <span className="theme-icon" aria-hidden />
       ) : isDark ? (
-        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden>
+        <svg className="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden>
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -27,7 +28,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
           />
         </svg>
       ) : (
-        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden>
+        <svg className="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden>
           <path
             strokeLinecap="round"
             strokeLinejoin="round"

@@ -1,98 +1,57 @@
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import type { ProjectIcon } from "@/data/types";
+import { ProjectIconSvg } from "@/lib/projectIcons";
 
-const researchAreas = [
+const tracks = [
   {
-    title: "AI and machine learning",
-    badge: "15+ projects",
-    items: [
-      "Deep learning model design",
-      "Natural language processing (NLP)",
-      "Computer vision for production apps",
+    id: "model-adaptation",
+    title: "Model adaptation & evaluation",
+    icon: "llm",
+    description: "When is fine-tuning worth it over better prompting?",
+    methods: [
+      "Fine-tune with LoRA and QLoRA adapters",
+      "Compare tuned models with a prompt-only baseline",
+      "Review failures on a fixed set of test prompts",
     ],
-    impactLabel: "Lab impact",
-    impact: "15+ shipped projects",
   },
   {
-    title: "Generative AI and LLMs",
-    badge: "10+ projects",
-    items: [
-      "Large language model (LLM) fine-tuning",
-      "Text-to-image and multimodal pipelines",
-      "Prompt engineering and evaluation",
+    id: "multimodal-ai",
+    title: "Vision & image generation",
+    icon: "sentinel-vision",
+    description: "How do vision pipelines behave when inputs change?",
+    methods: [
+      "Run object detection and tracking on video",
+      "Inspect missed detections and tracking ID changes",
+      "Compare text-to-image outputs across prompt variants",
     ],
-    impactLabel: "Product impact",
-    impact: "12 enterprise LLM deployments",
   },
   {
-    title: "Enterprise and cloud AI",
-    badge: "20+ deployments",
-    items: [
-      { label: "Distributed systems on Kubernetes", stat: "99.9% uptime" },
-      { label: "Multi-cloud AI infrastructure", stat: "AWS and GCP" },
-      { label: "Microservices for ML APIs", stat: "1M+ API calls" },
+    id: "model-serving",
+    title: "Model serving & monitoring",
+    icon: "cloudMl",
+    description: "What changes when a model leaves the notebook and serves live requests?",
+    methods: [
+      "Package inference behind a FastAPI endpoint",
+      "Run containerized model services on Kubernetes",
+      "Track request latency and errors after deployment",
     ],
-    impactLabel: "Business impact",
-    impact: "50+ client engagements",
   },
-];
+] satisfies { id: string; title: string; icon: ProjectIcon; description: string; methods: string[] }[];
 
 export function Research() {
   return (
-    <section id="research" className="site-section site-section--alt">
-      <div className="site-container">
-        <SectionHeader
-          eyebrow="Lab"
-          title="Applied"
-          titleAccent="lab"
-          description="Where product meets research: generative AI, LLM systems, RAG, agents, and production ML for fintech and enterprise."
-        />
-
-        <div className="grid gap-6 lg:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-          {researchAreas.map((area) => (
-            <article key={area.title} className="site-card p-8">
-              <div className="flex items-start justify-between gap-4 mb-6">
-                <h3 className="font-display text-xl text-[var(--ink)] leading-snug">{area.title}</h3>
-                <span className="site-tag shrink-0">{area.badge}</span>
-              </div>
-              <p className="text-sm font-semibold text-[var(--ink)] mb-4">Focus areas</p>
-              <ul className="space-y-3 mb-6">
-                {area.items.map((item) =>
-                  typeof item === "string" ? (
-                    <li key={item} className="flex gap-3 text-[var(--muted)] text-sm">
-                      <CheckIcon />
-                      <span>{item}</span>
-                    </li>
-                  ) : (
-                    <li key={item.label} className="flex gap-3 text-[var(--muted)] text-sm">
-                      <CheckIcon />
-                      <span className="flex-1">{item.label}</span>
-                      <span className="font-medium text-[var(--accent)] shrink-0">{item.stat}</span>
-                    </li>
-                  ),
-                )}
-              </ul>
-              <div className="pt-4 border-t border-[var(--border)] flex justify-between gap-4 text-sm">
-                <span className="text-[var(--muted)]">{area.impactLabel}</span>
-                <span className="font-semibold text-[var(--accent)] text-right">{area.impact}</span>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      className="h-5 w-5 shrink-0 text-[var(--accent)] mt-0.5"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-      aria-hidden
-    >
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-    </svg>
+    <div className="lab-grid">
+      {tracks.map(({ id, title, icon, description, methods }) => (
+        <article className="lab-note" aria-labelledby={`lab-${id}`} key={id}>
+          <div>
+            <div className="area-card-icon"><ProjectIconSvg icon={icon} className="area-card-symbol" /></div>
+            <h4 id={`lab-${id}`}>{title}</h4>
+            <p className="small-copy">{description}</p>
+          </div>
+          <ul className="area-card-list" aria-label="Methods explored">
+            {methods.map((method) => <li key={method}>{method}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
   );
 }

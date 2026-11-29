@@ -2,28 +2,30 @@ import Image from "next/image";
 import type { Project } from "@/data/types";
 import { projectCategories } from "@/data/projectCategories";
 import { caseStudies } from "@/data/caseStudies";
-import { ProjectIconSvg } from "@/lib/projectIcons";
 import { ProjectLinks } from "@/components/ProjectLinks";
 import { Tags } from "@/components/ui/Tags";
 
 export function ProjectCard({ project, spotlight = false }: { project: Project; spotlight?: boolean }) {
   const study = caseStudies[project.id];
   const featured = spotlight && project.featured === true;
-  const { src, alt, icon } = project.image;
+  const { src, alt, illustration } = project.image;
   const titleId = `project-title-${project.id}`;
 
   return (
     <article className={`site-card project-card${featured ? " project-card--featured" : ""}`} id={`project-${project.id}`} aria-labelledby={titleId}>
       <div className="project-overview">
-        {src && (
-          <div className={`project-media${featured ? " project-media--featured" : ""}`}>
-            <Image src={src} alt={alt ?? ""} fill sizes="(min-width: 640px) 50vw, 100vw" />
-          </div>
-        )}
+        <figure className={`project-media${featured ? " project-media--featured" : ""}`}>
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes={featured ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
+          />
+          {illustration && <figcaption className="project-media__caption">Illustration</figcaption>}
+        </figure>
         <div className="project-copy">
           <header className="project-header">
             <p className="project-categories">{project.category.map((category) => projectCategories[category]).join(" · ")}</p>
-            {!src && <ProjectIconSvg icon={icon} className="project-symbol" />}
             <h4 id={titleId} className="project-title">{project.title}</h4>
           </header>
           <p className="small-copy">{project.description}</p>

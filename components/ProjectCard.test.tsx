@@ -9,7 +9,7 @@ const project: Project = {
   title: "Example project",
   description: "A documented project.",
   category: ["enterprise"],
-  image: { icon: "analytics" },
+  image: { icon: "analytics", src: "/assets/img/project-covers/real-time-analytics-dashboard.svg", alt: "An example dashboard" },
   tag: { text: "Analytics" },
   technologies: ["Go"],
   links: { demo: "https://example.com/demo", github: "https://github.com/example/project" },

@@ -111,7 +111,7 @@ html:has(.drawer[open]) { overflow: hidden; }
 .project-copy { flex: 1; min-width: 0; padding-block: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); overflow-wrap: anywhere; }
 .project-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-1) var(--space-3); }
 .project-title { grid-column: 1 / -1; font-size: var(--text-h2); text-wrap: pretty; }
-.project-symbol { width: 24px; height: 24px; color: var(--color-link); }
+.project-media__caption { position: absolute; inset-inline-end: var(--space-2); inset-block-end: var(--space-2); padding: 3px 8px; border-radius: var(--radius-pill); background: var(--color-off-white); color: var(--color-fg-secondary); font-size: 11px; font-weight: 600; line-height: 1.4; }
 .project-card--featured .project-copy { padding-inline: var(--card-padding); }
 .project-card--featured .project-title { font-size: var(--text-section); }
 .project-card--featured .small-copy { max-width: 49ch; font-size: var(--text-body); }

@@ -47,25 +47,26 @@ test("the portfolio stays on one page and every internal link has a real target"
   );
 });
 
-test("the homepage contains every project and its owned screenshots work offline", () => {
-  const html = home();
+test("every project card has a distinct image included in the static export", () => {
+  const cards = new Map([...home().matchAll(/<article\b[^>]*\bid="project-([^" ]+)"[^>]*>([\s\S]*?)<\/article>/g)].map(([, slug, card]) => [slug, card]));
+  const sources = new Set<string>();
   for (const slug of [
-    "sumeru",
-    "sentinel-vision",
-    "trading-platform",
-    "risk-assessment",
-    "mobile-suite",
-    "llm-system",
-    "ml-platform",
-    "crypto-trading-bot",
-    "real-time-analytics-dashboard",
-    "live-class",
-    "swift-school",
-  ])
-    assert.ok(html.includes(`id="project-${slug}"`), slug);
-  for (const slug of ["sentinel-vision", "live-class"]) {
-    assert.ok(html.includes(`src="/assets/img/${slug}.webp"`), slug);
-    assert.ok(existsSync(`out/assets/img/${slug}.webp`), slug);
+    "sumeru", "sentinel-vision", "live-class", "llm-system", "ml-platform",
+    "risk-assessment", "mobile-suite", "swift-school", "real-time-analytics-dashboard",
+    "trading-platform", "crypto-trading-bot",
+  ]) {
+    const card = cards.get(slug);
+    assert.ok(card, `${slug}: missing card`);
+    const image = card.match(/<img\b[^>]*>/)?.[0];
+    const src = image?.match(/\bsrc="(\/assets\/[^" ]+)"/)?.[1];
+    assert.ok(src, `${slug}: missing local project image`);
+    assert.match(image!, /\balt="[^"]+"/, `${slug}: image needs a description`);
+    assert.ok(existsSync(`out${src}`), `${slug}: image not exported`);
+    assert.ok(!sources.has(src), `${slug}: reuses ${src} from another card`);
+    sources.add(src);
+    if (slug === "sentinel-vision" || slug === "live-class") {
+      assert.equal(src, `/assets/img/${slug}.webp`);
+    }
   }
 });
 

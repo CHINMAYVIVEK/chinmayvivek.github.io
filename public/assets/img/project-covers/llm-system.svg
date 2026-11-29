@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Training and serving pipeline</title>
+  <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#415a91" stroke-opacity=".13"/></pattern></defs>
+  <path fill="#e7eef9" d="M0 0h640v360H0z"/><path fill="url(#grid)" d="M0 0h640v360H0z"/>
+  <g fill="none" stroke="#415a91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="system-ui, sans-serif" font-size="18">
+    <path d="M74 126 320 245 567 126M74 162l246 119 247-119" stroke-opacity=".25"/>
+    <path d="M188 156h47m-9-7 9 7-9 7m178-7h47m-9-7 9 7-9 7"/>
+    <g fill="#fcfdff"><rect x="52" y="90" width="135" height="132" rx="16"/><rect x="236" y="75" width="167" height="162" rx="18"/><rect x="452" y="90" width="136" height="132" rx="16"/></g>
+    <path d="M91 125h58v37H91zm7-8h43m-36-8h30m-34 29h38m-38 11h25m167-26h54v45h-54zm10-9v9m17-9v9m17-9v9m-34 45v9m17-9v9m17-9v9m-50-46h9m-9 18h9m54-18h9m-9 18h9m147-28h42v39h-42zm8 13 7 6-7 6m14 0h7"/>
+    <g fill="#263652" stroke="none" text-anchor="middle"><text x="120" y="193">Data</text><text x="320" y="209">Train model</text><text x="520" y="193">Serve via API</text></g>
+  </g>
+</svg>

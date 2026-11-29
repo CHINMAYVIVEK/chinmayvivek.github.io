@@ -22,9 +22,9 @@ export interface Project {
   category: ProjectCategory[];
   image: {
     icon: ProjectIcon;
-    /** Omit src to show the project symbol. Omit alt for illustrative covers. */
-    src?: string;
-    alt?: string;
+    src: string;
+    alt: string;
+    illustration?: boolean;
   };
   tag: { text: string };
   technologies: string[];

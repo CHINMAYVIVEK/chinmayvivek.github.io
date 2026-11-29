@@ -1,103 +1,58 @@
-import type { ExpertisePanel, SkillGroup } from "./types";
+import type { SkillGroup } from "./types";
 
-export const expertisePanels: ExpertisePanel[] = [
+type StackArea = {
+  id: string;
+  title: string;
+  outcome: string;
+  exampleId: string;
+  groups: SkillGroup[];
+};
+
+export const stackAreas: StackArea[] = [
   {
-    title: "Product & systems",
+    id: "ai-stack",
+    title: "Applied AI",
+    outcome: "Retrieval, model tuning, and tool-using agents.",
+    exampleId: "llm-system",
     groups: [
-      {
-        title: "Backend & Systems",
-        tags: ["Go", "Rust", "Python", "Microservices"],
-      },
-      {
-        title: "Enterprise Solutions",
-        tags: [
-          "ERP Systems",
-          "FinTech Solutions",
-          "Payment Systems",
-          "Banking APIs",
-          "Odoo",
-        ],
-      },
-      {
-        title: "Frontend & Mobile",
-        tags: ["Next.js", "Flutter", "React", "HTMX"],
-      },
-      {
-        title: "AI & ML",
-        tags: [
-          "PyTorch",
-          "TensorFlow",
-          "LLMs",
-          "RAG",
-          "LangChain",
-          "LlamaIndex",
-          "FastAPI",
-          "MLOps",
-        ],
-      },
+      { title: "Search and retrieval", tags: ["RAG", "Vector stores", "Semantic Search", "Knowledge Graphs", "LlamaIndex"] },
+      { title: "Agent workflows", tags: ["AI Agents", "Multi-Agent Systems", "LangChain", "Tool Use"] },
+      { title: "Model training and tuning", tags: ["LLMs", "PyTorch", "TensorFlow", "Transformers", "PEFT", "LoRA", "QLoRA"] },
+      { title: "Serving and evaluation", tags: ["FastAPI", "Model Serving", "A/B Testing", "Monitoring"] },
     ],
   },
   {
-    title: "Cloud & delivery",
+    id: "product-stack",
+    title: "Web & mobile",
+    outcome: "Web interfaces, mobile apps, and the APIs behind them.",
+    exampleId: "live-class",
     groups: [
-      {
-        title: "Cloud Platforms",
-        tags: ["AWS", "GCP", "Lambda", "GKE", "Cloud Run"],
-      },
-      {
-        title: "Infrastructure & Orchestration",
-        tags: ["Kubernetes", "Docker", "Terraform", "IaC"],
-      },
-      {
-        title: "Architecture Patterns",
-        tags: ["Microservices", "Event-Driven Architecture"],
-      },
+      { title: "Web applications", tags: ["Next.js", "React", "HTMX"] },
+      { title: "Mobile applications", tags: ["Flutter", "Dart", "Firebase"] },
+      { title: "Product APIs", tags: ["Go", "FastAPI", "GraphQL"] },
     ],
   },
-];
-
-export const aiHubGroups: SkillGroup[] = [
   {
-    title: "LLM & Model Architecture",
-    tags: ["PEFT", "LoRA", "QLoRA", "Transformers"],
+    id: "cloud-stack",
+    title: "Backend & cloud",
+    outcome: "Deploy backend services and ML workloads on AWS and GCP.",
+    exampleId: "ml-platform",
+    groups: [
+      { title: "Backend services", tags: ["Go", "Rust", "Python", "Microservices"] },
+      { title: "Cloud platforms", tags: ["AWS", "GCP", "Lambda", "GKE", "Cloud Run"] },
+      { title: "Infrastructure and releases", tags: ["Kubernetes", "Docker", "Terraform", "IaC", "CI/CD", "GitOps"] },
+      { title: "ML pipelines", tags: ["MLOps", "MLflow", "Monitoring"] },
+    ],
   },
   {
-    title: "RAG & Knowledge Processing",
-    tags: ["Vector Stores", "Semantic Search", "Knowledge Graphs"],
+    id: "systems-stack",
+    title: "Data & integrations",
+    outcome: "Operational dashboards, ERP modules, and payment integrations.",
+    exampleId: "real-time-analytics-dashboard",
+    groups: [
+      { title: "Data storage and streaming", tags: ["PostgreSQL", "Redis", "Event-Driven Architecture"] },
+      { title: "Business systems", tags: ["ERP Systems", "FinTech Solutions", "Payment Systems", "Banking APIs", "Odoo"] },
+      { title: "Service integration", tags: ["Microservices", "gRPC", "GraphQL"] },
+    ],
   },
-  {
-    title: "Agent Architecture",
-    tags: ["Multi-Agent Systems", "LangChain", "Tool Use"],
-  },
-  {
-    title: "Model Operations",
-    tags: ["Model Serving", "A/B Testing", "Monitoring"],
-  },
-  {
-    title: "Generative AI",
-    tags: ["RAG", "Vector DB", "AI Agents"],
-  },
-  {
-    title: "MLOps & Deployment",
-    tags: ["CI/CD", "Kubernetes", "Docker"],
-  },
-  {
-    title: "Cloud Native",
-    tags: ["Kubernetes", "Docker", "GitOps"],
-  },
-  {
-    title: "Distributed Systems",
-    tags: ["Microservices", "gRPC", "GraphQL"],
-  },
-];
-
-export const coreTechnologies = [
-  "Python",
-  "Golang",
-  "Rust",
-  "PyTorch",
-  "TensorFlow",
-  "Docker",
-  "Kubernetes",
-  "AWS",
 ];

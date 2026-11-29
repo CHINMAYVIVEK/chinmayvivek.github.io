@@ -1,0 +1,189 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { test } from "node:test";
+
+const home = () => readFileSync("out/index.html", "utf8");
+
+test("the portfolio stays on one page and every internal link has a real target", () => {
+  const html = home();
+  for (const id of [
+    "hero",
+    "about",
+    "experience",
+    "projects",
+    "expertise",
+    "research",
+    "contact",
+    "book",
+    "all-projects",
+  ])
+    assert.ok(html.includes(`id="${id}"`), id);
+  for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)) {
+    if (/^https?:/.test(href)) continue;
+    assert.ok(
+      href.startsWith("#") && href.length > 1,
+      `Not a fragment link: ${href}`,
+    );
+    assert.ok(
+      html.includes(`id="${href.slice(1)}"`),
+      `Missing target: ${href}`,
+    );
+  }
+  for (const route of [
+    "about",
+    "expertise",
+    "projects",
+    "experience",
+    "contact",
+  ])
+    assert.ok(
+      !existsSync(`out/${route}/index.html`),
+      `Unexpected page: /${route}/`,
+    );
+  assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1);
+  assert.equal(
+    (readFileSync("out/sitemap.xml", "utf8").match(/<loc>/g) ?? []).length,
+    1,
+  );
+});
+
+test("the homepage contains every project and its owned screenshots work offline", () => {
+  const html = home();
+  for (const slug of [
+    "sumeru",
+    "sentinel-vision",
+    "trading-platform",
+    "risk-assessment",
+    "mobile-suite",
+    "llm-system",
+    "ml-platform",
+    "crypto-trading-bot",
+    "real-time-analytics-dashboard",
+    "live-class",
+    "swift-school",
+  ])
+    assert.ok(html.includes(`id="project-${slug}"`), slug);
+  for (const slug of ["sentinel-vision", "live-class"]) {
+    assert.ok(html.includes(`src="/assets/img/${slug}.webp"`), slug);
+    assert.ok(existsSync(`out/assets/img/${slug}.webp`), slug);
+  }
+});
+
+test("the hero contains all three project statistics and the About deep link", () => {
+  const html = home();
+  const hero = html.match(
+    /<section\b[^>]*\bid="hero"[^>]*>[\s\S]*?<\/section>/,
+  )?.[0];
+  assert.ok(hero, "hero section missing");
+  for (const label of [
+    "AI / ML projects",
+    "Generative AI projects",
+    "Enterprise &amp; cloud AI deployments",
+  ]) {
+    assert.ok(hero.includes(label), `${label} missing from hero`);
+  }
+  assert.ok(
+    hero.includes('id="about"'),
+    "#about should now point inside the hero",
+  );
+  assert.doesNotMatch(html, /<section\b[^>]*\bid="about"/);
+});
+
+test("portfolio content is visible without expanding a section or catalog", () => {
+  const html = home();
+  assert.doesNotMatch(
+    html,
+    /<details\b/,
+    "no project or section should be behind a disclosure",
+  );
+  assert.doesNotMatch(
+    html,
+    /<(?:div|article)\b[^>]*class="[^\"]*project-grid-item[^\"]*"[^>]*\bhidden\b/,
+    "every project should appear in the initial catalog",
+  );
+});
+
+test("Trusted by logos have accessible names without visible captions", () => {
+  const logos = home().match(
+    /<ul\b[^>]*aria-label="Companies"[^>]*>([\s\S]*?)<\/ul>/,
+  )?.[1];
+  assert.ok(logos, "company logo list missing");
+  assert.equal([...logos.matchAll(/<img\b[^>]*alt="[^"]+"/g)].length, 9);
+  assert.equal(logos.replace(/<[^>]+>/g, "").trim(), "");
+});
+
+test("each technical stack area links to a relevant project on the page", () => {
+  const html = home();
+  for (const [area, project] of [
+    ["ai-stack", "llm-system"],
+    ["product-stack", "live-class"],
+    ["cloud-stack", "ml-platform"],
+    ["systems-stack", "real-time-analytics-dashboard"],
+  ]) {
+    const track = html.match(
+      new RegExp(`<article\\b[^>]*id="${area}"[^>]*>([\\s\\S]*?)</article>`),
+    )?.[1];
+    assert.ok(
+      track?.includes(`href="#project-${project}"`),
+      `${area} must point to ${project}`,
+    );
+  }
+});
+
+test("the removed career block leaves the client logos and Applied Lab in place", () => {
+  const html = home();
+  assert.ok(!html.includes("Professional experience"));
+  assert.ok(html.includes('aria-label="Companies"'));
+  assert.ok(html.includes('id="research"'));
+});
+
+test("Sumeru is the only featured project and its card omits case study notes", () => {
+  const html = home();
+  const spotlight = html.match(
+    /<section\b[^>]*id="project-case-studies"[^>]*>([\s\S]*?)<\/section>/,
+  )?.[1];
+  assert.ok(spotlight);
+  assert.deepEqual(
+    [...spotlight.matchAll(/<article\b[^>]*id="project-([^"]+)"/g)].map(
+      (match) => match[1],
+    ),
+    ["sumeru"],
+  );
+  assert.doesNotMatch(spotlight, /The problem|Engineering approach|Outcome/);
+  assert.equal(html.split('id="project-sumeru"').length, 2);
+});
+
+test("the project filter offers exactly All and the three broad categories", () => {
+  const controls = home().match(
+    /<div\b[^>]*aria-label="Filter projects by category"[^>]*>([\s\S]*?)<\/div>/,
+  )?.[1];
+  assert.ok(controls, "category chips missing");
+  const chips = [
+    ...controls.matchAll(
+      /<button\b[^>]*aria-pressed="(true|false)"[^>]*>([^<]+)<\/button>/g,
+    ),
+  ];
+  assert.deepEqual(
+    chips.map(([, pressed, label]) => [pressed, label]),
+    [
+      ["true", "All"],
+      ["false", "AI/ML"],
+      ["false", "Enterprise"],
+      ["false", "Fintech"],
+    ],
+  );
+  assert.doesNotMatch(home(), /aria-label="Browse projects"/);
+});
+
+test("SentinelVision shows its overview without engineering or outcome notes", () => {
+  const card = home().match(
+    /<article\b[^>]*id="project-sentinel-vision"[^>]*>([\s\S]*?)<\/article>/,
+  )?.[1];
+  assert.ok(card);
+  assert.ok(card.includes("Real-time person and object tracking"));
+  assert.ok(card.includes("GitHub"));
+  assert.ok(
+    !/Engineering approach|Outcome/.test(card),
+    "SentinelVision still shows detailed notes",
+  );
+});

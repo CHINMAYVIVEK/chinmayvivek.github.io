@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "mockup-expertise.html",
+  "entry": "mockup-expertise.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-29T16:10:15.979Z",
+  "updatedAt": "2026-11-29T16:10:15.979Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

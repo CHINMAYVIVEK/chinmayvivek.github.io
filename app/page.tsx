@@ -1,22 +1,19 @@
-import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
 import { Experience } from "@/components/Experience";
 import { Expertise } from "@/components/Expertise";
 import { Hero } from "@/components/Hero";
-import { HomeClient } from "@/components/HomeClient";
 import { Projects } from "@/components/Projects";
-import { Research } from "@/components/Research";
+import { profileJsonLd } from "@/lib/seo";
 
 export default function HomePage() {
   return (
-    <HomeClient>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }} />
       <Hero />
-      <About />
-      <Experience />
-      <Projects />
       <Expertise />
-      <Research />
+      <Projects />
+      <Experience />
       <Contact />
-    </HomeClient>
+    </>
   );
 }

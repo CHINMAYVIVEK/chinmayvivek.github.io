@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "mockup-mobile-nav.html",
+  "entry": "mockup-mobile-nav.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-29T16:11:01.339Z",
+  "updatedAt": "2026-11-29T16:11:01.339Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

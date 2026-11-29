@@ -45,7 +45,3 @@ export function useActiveSection(sectionIds: readonly string[]) {
 
   return activeSection;
 }
-
-export function sectionIdFromHref(href: string): string | null {
-  return href.startsWith("#") ? href.slice(1) : null;
-}

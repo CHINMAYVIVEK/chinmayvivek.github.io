@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chinmay Vivek — Mobile Homepage Mockup (390px)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="mockup-styles.css" />
+  <style>
+    body { background: var(--steel-900); padding: 40px 0; }
+    .device {
+      width: 390px;
+      margin-inline: auto;
+      background: var(--color-bg);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    }
+    .device .header { position: sticky; }
+    .device .display-hero { font-size: 40px; }
+    .device .lead { font-size: 16px; }
+    .hero-block { padding: var(--space-8) var(--gutter-mobile); }
+    .device .work-grid, .device .cap-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-6); }
+    .device section { padding-block: var(--section-y-phone); }
+    .device .nav { display: none; }
+    .device .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+    .label-strip { display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="device">
+    <header class="header">
+      <div style="display:flex; align-items:center; justify-content:space-between; height:56px; padding-inline: var(--gutter-mobile);">
+        <a class="wordmark" href="#">Chinmay Vivek</a>
+        <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('drawer').classList.add('open')">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO (mobile) -->
+      <section style="padding-top: var(--space-8);">
+        <div class="hero-block">
+          <p class="eyebrow">Applied AI · Product systems</p>
+          <h1 class="display-hero">Chinmay Vivek</h1>
+          <p class="lead" style="margin-top: var(--space-4); color: var(--color-fg-secondary);">
+            Applied AI Research Engineer &amp; Full Stack Developer. Shipping scalable AI products for startups — LLM apps, RAG systems, and cloud-native backends from Bangalore.
+          </p>
+          <div style="display:flex; flex-direction:column; gap: var(--space-3); margin-top: var(--space-6);">
+            <a class="btn btn-primary btn-full" href="#">View portfolio</a>
+            <a class="btn btn-outline btn-full" href="#">Book a call</a>
+          </div>
+          <div class="tag-group" style="margin-top: var(--space-6);">
+            <span class="tag">LLM Systems</span><span class="tag">RAG Pipelines</span><span class="tag">AI Agents</span><span class="tag">MLOps</span><span class="tag">FastAPI</span><span class="tag">Kubernetes</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SELECTED WORK (mobile) -->
+      <section class="section-offwhite" style="padding-inline: var(--gutter-mobile);">
+        <p class="eyebrow">Portfolio</p>
+        <div class="label-strip" style="margin-bottom: var(--space-6);">
+          <h2>Selected work</h2>
+          <a href="#" class="caption" style="color: var(--color-accent);">All →</a>
+        </div>
+        <div class="work-grid">
+          <article class="card project-card">
+            <div class="project-media">Sumeru</div>
+            <p class="project-cat">ERP · Open Source</p>
+            <p class="project-name">Sumeru</p>
+            <p class="lead-sm">Open-source modular ERP framework in Go.</p>
+            <div class="project-stack"><span class="tag">Go</span><span class="tag">PostgreSQL</span></div>
+          </article>
+          <article class="card project-card">
+            <div class="project-media">SentinelVision</div>
+            <p class="project-cat">Computer Vision</p>
+            <p class="project-name">SentinelVision</p>
+            <p class="lead-sm">Real-time tracking for production vision pipelines in Rust.</p>
+            <div class="project-stack"><span class="tag">Rust</span><span class="tag">OpenCV</span></div>
+          </article>
+          <article class="card project-card">
+            <div class="project-media">AI Trading Platform</div>
+            <p class="project-cat">FinTech AI</p>
+            <p class="project-name">AI-Powered Trading Platform</p>
+            <p class="lead-sm">Algorithmic trading stack with ML signals and FastAPI.</p>
+            <div class="project-stack"><span class="tag">Python</span><span class="tag">FastAPI</span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CTA (mobile) -->
+      <section style="padding-inline: var(--gutter-mobile);">
+        <div class="cta-band">
+          <p class="eyebrow">Let's build</p>
+          <h2 style="font-size: 26px;">Open to product partnerships</h2>
+          <a class="btn btn-primary btn-full" href="#" style="margin-top: var(--space-4);">Book a call</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div style="padding: var(--space-8) var(--gutter-mobile);">
+        <div class="name" style="font-family: var(--font-display); font-size: 17px;">Chinmay Vivek</div>
+        <p class="desc" style="font-size: 13px; color: var(--color-fg-secondary); margin-top: var(--space-2);">Applied AI · Product systems. Building scalable AI products for startups.</p>
+        <p class="footer-copy">© 2026 Chinmay Vivek.</p>
+        <ul class="socials">
+          <li><a href="#" aria-label="GitHub">GH</a></li>
+          <li><a href="#" aria-label="LinkedIn">in</a></li>
+          <li><a href="#" aria-label="X">X</a></li>
+          <li><a href="#" aria-label="Medium">M</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <!-- Mobile drawer (closed by default) -->
+    <div class="mobile-drawer" id="drawer" role="dialog" aria-label="Menu">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="wordmark">Chinmay Vivek</span>
+        <button class="menu-btn" aria-label="Close menu" onclick="document.getElementById('drawer').classList.remove('open')">✕</button>
+      </div>
+      <nav aria-label="Mobile">
+        <a href="#">About</a>
+        <a href="#">Experience</a>
+        <a href="#">Portfolio</a>
+        <a href="#">Stack</a>
+        <a href="#">Lab</a>
+        <a href="#">Contact</a>
+      </nav>
+      <a class="btn btn-primary btn-full" href="#">Book a call</a>
+    </div>
+  </div>
+</body>
+</html>

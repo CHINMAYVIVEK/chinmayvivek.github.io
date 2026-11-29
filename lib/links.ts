@@ -38,10 +38,6 @@ export const links = {
     "NEXT_PUBLIC_SUMERU_GITHUB_URL",
     process.env.NEXT_PUBLIC_SUMERU_GITHUB_URL,
   ),
-  sentinelCover: requiredPublic(
-    "NEXT_PUBLIC_SENTINEL_COVER_URL",
-    process.env.NEXT_PUBLIC_SENTINEL_COVER_URL,
-  ),
   sentinelDemo: requiredPublic(
     "NEXT_PUBLIC_SENTINEL_DEMO_URL",
     process.env.NEXT_PUBLIC_SENTINEL_DEMO_URL,
@@ -49,18 +45,6 @@ export const links = {
   sentinelGithub: requiredPublic(
     "NEXT_PUBLIC_SENTINEL_GITHUB_URL",
     process.env.NEXT_PUBLIC_SENTINEL_GITHUB_URL,
-  ),
-  llmCover: requiredPublic(
-    "NEXT_PUBLIC_LLM_COVER_URL",
-    process.env.NEXT_PUBLIC_LLM_COVER_URL,
-  ),
-  analyticsCover: requiredPublic(
-    "NEXT_PUBLIC_ANALYTICS_COVER_URL",
-    process.env.NEXT_PUBLIC_ANALYTICS_COVER_URL,
-  ),
-  liveClassCover: requiredPublic(
-    "NEXT_PUBLIC_LIVECLASS_COVER_URL",
-    process.env.NEXT_PUBLIC_LIVECLASS_COVER_URL,
   ),
   liveClassDemo: requiredPublic(
     "NEXT_PUBLIC_LIVECLASS_DEMO_URL",

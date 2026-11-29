@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "mockup-project-case-study.html",
+  "entry": "mockup-project-case-study.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-29T16:10:34.767Z",
+  "updatedAt": "2026-11-29T16:10:34.767Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

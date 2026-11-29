@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chinmay Vivek — Homepage Mockup (Light)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="mockup-styles.css" />
+  <style>
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--space-12); align-items: center; }
+    @media (max-width: 1023px) { .hero-grid { grid-template-columns: 1fr; gap: var(--space-8); } }
+    .hero-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-6); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
+    .hero-meta { display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-8); flex-wrap: wrap; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--space-10); align-items: center; }
+    @media (max-width: 1023px) { .about-grid { grid-template-columns: 1fr; gap: var(--space-8); } }
+    .about-portrait {
+      aspect-ratio: 4 / 5;
+      max-width: 300px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(150deg, color-mix(in oklab, var(--color-accent), transparent 90%), transparent 55%), var(--color-surface);
+      border: 1px solid var(--color-border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-fg-muted); font-size: var(--text-caption); font-weight: 600; letter-spacing: var(--tracking-caps);
+    }
+    .about-stats { display: flex; flex-direction: column; gap: var(--space-4); }
+    .about-stat { display: flex; align-items: center; gap: var(--space-3); }
+    .about-stat .num { font-family: var(--font-display); font-size: var(--text-h2); font-weight: 500; color: var(--color-accent); min-width: 72px; }
+    .about-stat .txt { font-size: var(--text-body-sm); color: var(--color-fg-secondary); }
+    .work-head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-10); flex-wrap: wrap; }
+    .trusted-lead { text-align: center; max-width: 60ch; margin: 0 auto var(--space-8); color: var(--color-fg-secondary); }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a class="wordmark" href="#">Chinmay Vivek</a>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="mockup-about.html">About</a></li>
+          <li><a href="mockup-experience.html">Experience</a></li>
+          <li><a href="mockup-projects.html">Portfolio</a></li>
+          <li><a href="mockup-expertise.html">Stack</a></li>
+          <li><a href="#lab">Lab</a></li>
+          <li><a href="mockup-contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div style="display:flex; align-items:center; gap: var(--space-3);">
+        <a class="btn btn-primary" href="mockup-contact.html">Let's Talk</a>
+        <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section>
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Hello, I'm</p>
+            <h1 class="display-name">Chinmay Vivek</h1>
+            <p class="subtitle">Applied AI & Product Engineer</p>
+            <p class="lead">
+              I build scalable AI products and software systems for startups — LLM applications, RAG pipelines, and cloud-native backends, from first prototype to production in Bangalore.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="mockup-projects.html">View My Work</a>
+              <a class="btn btn-outline" href="mockup-contact.html">Book a Call</a>
+            </div>
+            <div class="chip-row">
+              <span class="tag">LLM Systems</span>
+              <span class="tag">RAG Pipelines</span>
+              <span class="tag">AI Agents</span>
+              <span class="tag">MLOps</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">Kubernetes</span>
+            </div>
+            <div class="hero-meta">
+              <span class="badge"><span class="badge-dot" aria-hidden="true"></span> Available for new projects</span>
+              <span class="caption">IIT Jodhpur · Bangalore, India</span>
+            </div>
+          </div>
+          <aside class="hero-portrait-wrap">
+            <div class="portrait-placeholder" aria-label="Portrait of Chinmay Vivek">Portrait · hero image</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SNAPSHOT -->
+    <section class="section-surface">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-portrait" aria-label="Portrait of Chinmay Vivek">Portrait · about image</div>
+          <div>
+            <p class="eyebrow">About me</p>
+            <h2 style="margin-bottom: var(--space-4);">Turning ideas into working products.</h2>
+            <p class="lead" style="margin-bottom: var(--space-6);">
+              I'm an Applied AI Research Engineer and Full Stack Developer. My work spans generative AI, LLM applications, RAG, multi-agent systems, and AI infrastructure — alongside conventional software, backend and cloud-native engineering. I ship products for early-stage startups, end to end.
+            </p>
+            <div class="about-stats">
+              <div class="about-stat"><span class="num">15+</span><span class="txt">AI / ML projects delivered</span></div>
+              <div class="about-stat"><span class="num">10+</span><span class="txt">Generative AI deployments</span></div>
+              <div class="about-stat"><span class="num">20+</span><span class="txt">Production launches</span></div>
+            </div>
+            <a class="btn btn-outline" href="mockup-about.html" style="margin-top: var(--space-6);">More about me →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES / EXPERTISE -->
+    <section id="stack">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What I do</p>
+          <h2>Expertise &amp; services</h2>
+          <p>AI engineering and conventional software engineering as complementary capabilities — the full path from idea to production.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-icon">◆</span>
+            <h4>AI &amp; GenAI systems</h4>
+            <p>LLM applications, RAG pipelines, multi-agent systems, and model integration built for real product use.</p>
+            <a class="service-arrow" href="mockup-expertise.html" aria-label="More on AI systems">→</a>
+          </article>
+          <article class="service-card">
+            <span class="service-icon">▤</span>
+            <h4>Full-stack product engineering</h4>
+            <p>MVPs, SaaS platforms, and web applications shipped with clean architecture and maintainable code.</p>
+            <a class="service-arrow" href="mockup-expertise.html" aria-label="More on product engineering">→</a>
+          </article>
+          <article class="service-card">
+            <span class="service-icon">◧</span>
+            <h4>Backend &amp; cloud-native</h4>
+            <p>Scalable backends in Go, Rust and Python; APIs, microservices, and Kubernetes-based MLOps on AWS and GCP.</p>
+            <a class="service-arrow" href="mockup-expertise.html" aria-label="More on backend engineering">→</a>
+          </article>
+          <article class="service-card">
+            <span class="service-icon">◈</span>
+            <h4>Data &amp; systems architecture</h4>
+            <p>System design, pipelines, and infrastructure that keep products fast, reliable and ready to scale.</p>
+            <a class="service-arrow" href="mockup-expertise.html" aria-label="More on systems architecture">→</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED PROJECTS -->
+    <section class="section-surface" id="portfolio">
+      <div class="container">
+        <div class="work-head">
+          <div>
+            <p class="eyebrow">Featured work</p>
+            <h2>Selected projects</h2>
+          </div>
+          <a href="mockup-projects.html" class="label" style="color: var(--color-accent);">View all projects →</a>
+        </div>
+        <div class="projects-grid">
+          <article class="card project-card">
+            <div class="project-media">Sumeru · project visual</div>
+            <div>
+              <p class="project-cat">ERP · Open Source</p>
+              <p class="project-name" style="margin-top: var(--space-1);">Sumeru</p>
+              <p class="lead" style="margin-top: var(--space-2); font-size: var(--text-body-sm);">Open-source modular ERP framework in Go — every business function is an addon discovered by the kernel.</p>
+              <div class="project-stack" style="margin-top: var(--space-3);">
+                <span class="tag">Go</span><span class="tag">PostgreSQL</span><span class="tag">XML</span>
+              </div>
+            </div>
+          </article>
+          <article class="card project-card">
+            <div class="project-media">SentinelVision · project visual</div>
+            <div>
+              <p class="project-cat">Computer Vision</p>
+              <p class="project-name" style="margin-top: var(--space-1);">SentinelVision</p>
+              <p class="lead" style="margin-top: var(--space-2); font-size: var(--text-body-sm);">Real-time person and object tracking for production vision pipelines, built for speed in Rust.</p>
+              <div class="project-stack" style="margin-top: var(--space-3);">
+                <span class="tag">Rust</span><span class="tag">OpenCV</span><span class="tag">ONNX</span><span class="tag">SORT</span>
+              </div>
+            </div>
+          </article>
+          <article class="card project-card">
+            <div class="project-media">AI Trading Platform · project visual</div>
+            <div>
+              <p class="project-cat">FinTech AI</p>
+              <p class="project-name" style="margin-top: var(--space-1);">AI-Powered Trading Platform</p>
+              <p class="lead" style="margin-top: var(--space-2); font-size: var(--text-body-sm);">Algorithmic trading stack with ML market signals, FastAPI services, and Redis for fintech automation.</p>
+              <div class="project-stack" style="margin-top: var(--space-3);">
+                <span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">FastAPI</span><span class="tag">Redis</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUSTED BY / EXPERIENCE -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Trusted by</p>
+          <h2>Product and platform teams</h2>
+          <p class="trusted-lead">Across security, AI, fintech, and consumer — contract and full-time.</p>
+        </div>
+        <div class="logo-row">
+          <img src="https://chinmayvivek.com/assets/companies/turing.png" alt="Turing" onerror="this.style.display='none'" />
+          <img src="https://chinmayvivek.com/assets/companies/kaseya.jpg" alt="Kaseya" onerror="this.style.display='none'" />
+          <img src="https://chinmayvivek.com/assets/companies/wissen.png" alt="Wissen" onerror="this.style.display='none'" />
+          <img src="https://chinmayvivek.com/assets/companies/freecharge.png" alt="Freecharge" onerror="this.style.display='none'" />
+          <img src="https://chinmayvivek.com/assets/companies/justdial.png" alt="JustDial" onerror="this.style.display='none'" />
+          <img src="https://chinmayvivek.com/assets/companies/apex-visas.png" alt="Apex Visas" onerror="this.style.display='none'" />
+        </div>
+        <div style="text-align:center; margin-top: var(--space-8);">
+          <a class="btn btn-outline" href="mockup-experience.html">Full experience →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT CTA -->
+    <section id="contact">
+      <div class="container">
+        <div class="cta-band">
+          <p class="eyebrow">Let's work together</p>
+          <h2>Have a project in mind?</h2>
+          <p>Open to product partnerships with startups and teams shipping AI and software products. Based in Bangalore.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mockup-contact.html">Book a call</a>
+            <a class="btn btn-outline" href="mockup-contact.html">Get in touch →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="padding-block: var(--space-12);">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="name">Chinmay Vivek</div>
+          <p class="desc">Applied AI · Product systems. Building scalable AI products and software for startups.</p>
+          <p class="footer-copy">© 2026 Chinmay Vivek. All rights reserved.</p>
+        </div>
+        <div>
+          <ul class="footer-nav">
+            <li><a href="mockup-about.html">About</a></li>
+            <li><a href="mockup-projects.html">Portfolio</a></li>
+            <li><a href="mockup-expertise.html">Stack</a></li>
+            <li><a href="mockup-contact.html">Contact</a></li>
+          </ul>
+          <ul class="socials">
+            <li><a href="#" aria-label="GitHub">GH</a></li>
+            <li><a href="#" aria-label="LinkedIn">in</a></li>
+            <li><a href="#" aria-label="X">X</a></li>
+            <li><a href="#" aria-label="Medium">M</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

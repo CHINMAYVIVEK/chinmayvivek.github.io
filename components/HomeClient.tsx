@@ -1,9 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { useSectionObserver } from "@/hooks/useSectionObserver";
 
-export function HomeClient({ children }: { children: ReactNode }) {
+export function HomeClient() {
   useSectionObserver();
-  return <>{children}</>;
+  return null;
 }

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "mockup-homepage.html",
+  "entry": "mockup-homepage.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-29T16:10:04.555Z",
+  "updatedAt": "2026-11-29T16:10:04.555Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

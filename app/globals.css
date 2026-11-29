@@ -100,6 +100,18 @@ html:has(.drawer[open]) { overflow: hidden; }
 .social-links { display: flex; flex-wrap: wrap; gap: var(--space-1); padding: 0; list-style: none; }
 .social-links a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid transparent; border-radius: var(--radius-pill); }
 .social-links a:hover { border-color: var(--color-outline); }
+:is(.hero-meta, .footer-social) .social-links { gap: var(--space-2); }
+:is(.hero-meta, .footer-social) .social-links a {
+  background: var(--color-peach);
+  border-color: var(--color-border);
+  color: var(--color-fg);
+  transition: background-color var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
+}
+:is(.hero-meta, .footer-social) .social-links a:is(:hover, :focus-visible) {
+  background: var(--color-primary-bg);
+  border-color: var(--color-primary-border);
+  color: var(--color-primary-fg);
+}
 
 .work-section { background: var(--color-off-white); border-radius: var(--radius-photo); }
 .project-spotlight > .eyebrow { display: table; margin-bottom: var(--space-3); padding: 5px 12px; border-radius: var(--radius-pill); background: var(--color-peach); color: var(--color-accent); }

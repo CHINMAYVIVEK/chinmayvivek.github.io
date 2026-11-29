@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { BookCallButton } from "@/components/BookCall";
 import { heroImage } from "@/lib/images";
 import { siteConfig } from "@/lib/seo";
 
@@ -60,8 +61,14 @@ export function Hero() {
               sizes="(max-width: 1024px) 100vw, 52vw"
               quality={92}
             />
-            <div className="hero-premium__portrait-shade lg:hidden" aria-hidden />
-            <div className="hero-premium__portrait-edge hidden lg:block" aria-hidden />
+            <div
+              className="hero-premium__portrait-shade lg:hidden"
+              aria-hidden
+            />
+            <div
+              className="hero-premium__portrait-edge hidden lg:block"
+              aria-hidden
+            />
           </div>
         </div>
 
@@ -81,26 +88,31 @@ export function Hero() {
             <p className="hero-premium__lead">{siteConfig.tagline}</p>
 
             <p className="hero-premium__role" aria-live="polite">
-              <span className={roleVisible ? "hero-premium__role-text--in" : "hero-premium__role-text--out"}>
+              <span
+                className={
+                  roleVisible
+                    ? "hero-premium__role-text--in"
+                    : "hero-premium__role-text--out"
+                }
+              >
                 {roles[roleIndex]}
               </span>
             </p>
 
             <div className="hero-premium__actions">
-              <Link href="#projects" className="hero-premium__btn hero-premium__btn--primary">
+              <Link
+                href="#projects"
+                className="hero-premium__btn hero-premium__btn--primary"
+              >
                 View portfolio
               </Link>
-              <a
-                href={siteConfig.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hero-premium__btn hero-premium__btn--ghost"
-              >
-                Book a call
-              </a>
+              <BookCallButton className="hero-premium__btn hero-premium__btn--ghost" />
             </div>
 
-            <ul className="hero-premium__tags" aria-label="Technical focus areas">
+            <ul
+              className="hero-premium__tags"
+              aria-label="Technical focus areas"
+            >
               {focusAreas.map((area) => (
                 <li key={area}>{area}</li>
               ))}

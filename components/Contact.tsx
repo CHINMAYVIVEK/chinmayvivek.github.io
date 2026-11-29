@@ -1,7 +1,6 @@
-import { ContactForm } from "@/components/ContactForm";
+import { BookCallCalendar } from "@/components/BookCall";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { links } from "@/lib/links";
-import { siteConfig } from "@/lib/seo";
 
 type SocialIconType = "github" | "linkedin" | "x" | "medium";
 
@@ -40,34 +39,8 @@ export function Contact() {
           description="Open to product partnerships with startups and teams shipping AI systems. Based in Bangalore."
         />
 
-        <article className="site-card p-8 lg:p-10 mb-8 lg:mb-10">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-            <div className="min-w-0">
-              <h3 className="site-card__title text-xl mb-2">Book a call</h3>
-              <p className="text-sm text-[var(--muted)] max-w-xl">
-                Prefer a direct conversation? Hold 30 minutes — pick a slot that works.
-              </p>
-            </div>
-            <a
-              href={siteConfig.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="site-btn site-btn--primary shrink-0"
-            >
-              Schedule a meeting
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
-                <path
-                  fillRule="evenodd"
-                  d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            </a>
-          </div>
-        </article>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 lg:items-start">
-          <article className="site-card p-8 lg:p-10">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(18rem,1fr)_minmax(0,2.5fr)]">
+          <article className="site-card min-w-0 p-8 lg:p-5 xl:p-6">
             <h3 className="site-card__title text-xl mb-2">Presence</h3>
             <p className="text-sm text-[var(--muted)] mb-6">
               Code, network, and writing.
@@ -88,7 +61,7 @@ export function Contact() {
                       <span className="block text-sm font-semibold text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
                         {link.label}
                       </span>
-                      <span className="block truncate text-xs text-[var(--muted)]">
+                      <span className="block wrap-anywhere text-xs text-[var(--muted)]">
                         {formatSocialHref(link.href)}
                       </span>
                     </span>
@@ -98,7 +71,7 @@ export function Contact() {
             </ul>
           </article>
 
-          <ContactForm />
+          <BookCallCalendar />
         </div>
       </div>
     </section>

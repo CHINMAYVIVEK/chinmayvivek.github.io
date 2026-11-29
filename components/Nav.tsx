@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { BookCallButton } from "@/components/BookCall";
 import { sectionIdFromHref, useActiveSection } from "@/hooks/useActiveSection";
 import { links } from "@/lib/links";
 import { siteConfig } from "@/lib/seo";
@@ -68,7 +69,8 @@ export function Nav() {
           <div className="hidden lg:flex lg:items-center lg:gap-5 xl:gap-6">
             {navLinks.map((link) => {
               const sectionId = sectionIdFromHref(link.href);
-              const isActive = sectionId !== null && activeSection === sectionId;
+              const isActive =
+                sectionId !== null && activeSection === sectionId;
 
               return (
                 <a
@@ -76,33 +78,21 @@ export function Nav() {
                   href={link.href}
                   className={navLinkClass(isActive)}
                   aria-current={isActive ? "true" : undefined}
-                  {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  {...(link.external
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
                 >
                   {link.label}
                 </a>
               );
             })}
             <ThemeToggle />
-            <a
-              href={siteConfig.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="site-nav__cta"
-            >
-              Book a call
-            </a>
+            <BookCallButton className="site-nav__cta" />
           </div>
 
           <div className="flex items-center gap-2 lg:hidden">
             <ThemeToggle />
-            <a
-              href={siteConfig.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="site-nav__cta site-nav__cta--compact"
-            >
-              Book a call
-            </a>
+            <BookCallButton className="site-nav__cta site-nav__cta--compact" />
             <button
               type="button"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -110,15 +100,37 @@ export function Nav() {
               aria-label="Toggle menu"
               aria-expanded={isMenuOpen}
             >
-            {isMenuOpen ? (
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
+              {isMenuOpen ? (
+                <svg
+                  className="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              ) : (
+                <svg
+                  className="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                </svg>
+              )}
             </button>
           </div>
         </div>
@@ -130,7 +142,8 @@ export function Nav() {
             </p>
             {navLinks.map((link) => {
               const sectionId = sectionIdFromHref(link.href);
-              const isActive = sectionId !== null && activeSection === sectionId;
+              const isActive =
+                sectionId !== null && activeSection === sectionId;
 
               return (
                 <a
@@ -139,7 +152,9 @@ export function Nav() {
                   onClick={() => setIsMenuOpen(false)}
                   className={navLinkClass(isActive, true)}
                   aria-current={isActive ? "true" : undefined}
-                  {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  {...(link.external
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
                 >
                   {link.label}
                 </a>

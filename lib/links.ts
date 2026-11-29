@@ -29,10 +29,7 @@ export const links = {
     "NEXT_PUBLIC_TWITTER_HANDLE",
     process.env.NEXT_PUBLIC_TWITTER_HANDLE,
   ),
-  contactForm: requiredPublic(
-    "NEXT_PUBLIC_CONTACT_FORM_URL",
-    process.env.NEXT_PUBLIC_CONTACT_FORM_URL,
-  ),
+
   sumeruDemo: requiredPublic(
     "NEXT_PUBLIC_SUMERU_DEMO_URL",
     process.env.NEXT_PUBLIC_SUMERU_DEMO_URL,

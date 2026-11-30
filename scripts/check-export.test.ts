@@ -90,6 +90,13 @@ test("the hero uses a transparent portrait included in the export", () => {
   assert.ok(portrait[20] & 0x10, "the WebP must retain its transparency channel");
 });
 
+test("ambient motion has a labeled native pause control in the static export", () => {
+  const input = home().match(/<label\b[^>]*>\s*(<input\b[^>]*>)\s*Pause ambient motion<\/label>/)?.[1];
+  assert.ok(input, "ambient motion needs a labeled pause control");
+  assert.match(input, /\btype="checkbox"/);
+  assert.doesNotMatch(input, /\bdisabled\b|\btabindex="-1"/i);
+});
+
 test("the hero contains all three project statistics and the About deep link", () => {
   const html = home();
   const hero = html.match(

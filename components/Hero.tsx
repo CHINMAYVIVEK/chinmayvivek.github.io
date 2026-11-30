@@ -1,12 +1,7 @@
 import { BookCallButton } from "@/components/BookCall";
 import { Portrait } from "@/components/ui/Portrait";
 import { SocialLinks } from "@/components/ui/SocialLinks";
-
-const stats = [
-  { label: "AI / ML projects", value: "15+" },
-  { label: "Generative AI projects", value: "10+" },
-  { label: "Enterprise & cloud AI deployments", value: "20+" },
-];
+import { HeroStats } from "@/components/HeroStats";
 
 export function Hero() {
   return (
@@ -74,14 +69,7 @@ export function Hero() {
           >
             <path d="M7 20 3 10m13 8 1-15m8 19 6-8" />
           </svg>
-          <dl className="hero-stats" aria-label="Project experience">
-            {stats.map(({ label, value }) => (
-              <div className="hero-stat" key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
+          <HeroStats />
         </div>
       </div>
     </section>

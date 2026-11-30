@@ -147,6 +147,14 @@ test("the hero contains all three project statistics and the About deep link", (
     /<section\b[^>]*\bid="hero"[^>]*>[\s\S]*?<\/section>/,
   )?.[0];
   assert.ok(hero, "hero section missing");
+  const stats = hero.match(
+    /<dl\b[^>]*aria-label="Project experience"[^>]*>[\s\S]*?<\/dl>/,
+  )?.[0];
+  assert.ok(stats, "the stats must be present before animation runs");
+  assert.deepEqual(
+    [...stats.matchAll(/<dd>([^<]+)<\/dd>/g)].map(([, value]) => value),
+    ["15+", "10+", "20+"],
+  );
   for (const label of [
     "AI / ML projects",
     "Generative AI projects",

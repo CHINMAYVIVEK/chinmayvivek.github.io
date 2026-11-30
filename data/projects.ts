@@ -16,8 +16,9 @@ export const projects: Project[] = [
     category: ["enterprise"],
     image: {
       icon: "sumeru",
-      src: "/assets/img/sumeru-og.webp",
-      alt: "Sumeru: modular ERP framework in Go",
+      src: "/assets/img/project-covers/sumeru.svg",
+      alt: "Sumeru architecture illustration: Sales, Invoicing, and CRM add-ons connect to a Go kernel backed by PostgreSQL.",
+      illustration: true,
     },
     tag: { text: "ERP" },
     technologies: ["Go", "PostgreSQL", "XML"],

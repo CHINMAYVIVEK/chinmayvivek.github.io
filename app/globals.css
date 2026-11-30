@@ -661,7 +661,60 @@ html:has(.drawer[open]) {
 }
 .project-media--featured {
     min-height: 240px;
-    background: #101d23;
+    background: #f2f0e5;
+}
+.project-media--stats {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: auto;
+}
+.project-media__art {
+    position: relative;
+    flex: 1;
+    min-height: 190px;
+    aspect-ratio: 9 / 5;
+    overflow: hidden;
+}
+.github-stats-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    min-height: 48px;
+    padding: var(--space-2) var(--space-4);
+    border-top: 1px solid #475a4c;
+    background: #20372b;
+    color: #f8f3e8;
+    font-size: 12px;
+    line-height: 1.4;
+}
+.github-stats-bar:is(:hover, :focus-visible) {
+    background: #2b4938;
+    color: #fff8eb;
+    text-decoration: none;
+}
+.github-stats-bar:focus-visible {
+    outline-color: #d6e8cc;
+    outline-offset: -3px;
+}
+.github-stats-bar__label,
+.github-stats-bar__metrics {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+.github-stats-bar__label {
+    flex-shrink: 0;
+    font-weight: 650;
+}
+.github-stats-bar__metrics {
+    flex: 1;
+    flex-wrap: wrap;
+    color: #d7e6d5;
+    font-variant-numeric: tabular-nums;
+}
+.github-stats-bar__metrics > span + span {
+    padding-inline-start: var(--space-2);
+    border-inline-start: 1px solid #688370;
 }
 .project-copy {
     flex: 1;
@@ -1084,6 +1137,9 @@ html:has(.drawer[open]) {
     .project-media--featured {
         aspect-ratio: auto;
         min-height: 306px;
+    }
+    .project-media__art {
+        aspect-ratio: auto;
     }
     .cta-band {
         grid-template-columns: 94px minmax(0, 1fr) auto;

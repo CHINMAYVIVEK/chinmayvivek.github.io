@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400">
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f8f2e8"/>
+      <stop offset="1" stop-color="#ecefe4"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#d1e1ce" stop-opacity=".84"/>
+      <stop offset="1" stop-color="#d1e1ce" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M18 0H0V18" fill="none" stroke="#788c79" stroke-opacity=".12"/>
+    </pattern>
+  </defs>
+  <path fill="url(#paper)" d="M0 0h720v400H0z"/>
+  <ellipse cx="360" cy="232" rx="354" ry="200" fill="url(#halo)"/>
+  <rect x="22" y="22" width="676" height="356" rx="22" fill="url(#grid)" stroke="#718873" stroke-opacity=".22"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="60" y="61" fill="#49614e" font-size="14" font-weight="700" letter-spacing="2.4">SUMERU / ARCHITECTURE</text>
+    <text x="60" y="104" fill="#203729" font-family="Georgia, serif" font-size="42">Modular by design.</text>
+    <text x="660" y="99" text-anchor="end" fill="#49614e" font-size="15" font-weight="600">OPEN-SOURCE ERP</text>
+    <path d="M60 124h600" fill="none" stroke="#a7b3a0"/>
+
+    <g fill="none" stroke="#829783" stroke-width="1.5">
+      <path d="M152 203v14q0 10 10 10h188q10 0 10 10v7"/>
+      <path d="M360 203v41"/>
+      <path d="M568 203v14q0 10-10 10H370q-10 0-10 10v7"/>
+      <path d="M360 306v26"/>
+    </g>
+    <g stroke="#a7b3a0">
+      <rect x="60" y="145" width="184" height="58" rx="13" fill="#fffaf2"/>
+      <rect x="268" y="145" width="184" height="58" rx="13" fill="#fffaf2"/>
+      <rect x="476" y="145" width="184" height="58" rx="13" fill="#fffaf2"/>
+    </g>
+    <g>
+      <rect x="73" y="158" width="32" height="32" rx="8" fill="#f1e1ce"/>
+      <rect x="281" y="158" width="32" height="32" rx="8" fill="#dfead9"/>
+      <rect x="489" y="158" width="32" height="32" rx="8" fill="#dfebeb"/>
+      <g fill="none" stroke="#365540" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M81 181v-8m8 8v-12m8 12v-15"/>
+        <path d="M291 166h9l3 3v13h-12zm3 7h6m-6 4h6"/>
+        <circle cx="505" cy="170" r="3"/>
+        <path d="M498 181a7 5 0 0 1 14 0"/>
+      </g>
+    </g>
+    <g fill="#253a2c" font-size="19" font-weight="650">
+      <text x="117" y="181">Sales</text>
+      <text x="325" y="181">Invoicing</text>
+      <text x="533" y="181">CRM</text>
+    </g>
+    <rect x="215" y="246" width="290" height="60" rx="15" fill="#203f30"/>
+    <path d="m240 276 8-8 8 8-8 8z" fill="none" stroke="#cbe5c5" stroke-width="1.6"/>
+    <text x="273" y="283" fill="#f8f5ec" font-size="22" font-weight="650">Go kernel</text>
+    <text x="484" y="282" fill="#cbe5c5" text-anchor="end" font-size="14" font-weight="600">CORE</text>
+    <rect x="275" y="331" width="170" height="32" rx="16" fill="#f6faf2" stroke="#a7b3a0"/>
+    <g fill="none" stroke="#365540" stroke-width="1.3" stroke-linecap="round">
+      <ellipse cx="298" cy="343" rx="6" ry="2.5"/>
+      <path d="M292 343v7c0 3 12 3 12 0v-7m-12 3c0 3 12 3 12 0"/>
+    </g>
+    <text x="313" y="353" fill="#365540" font-size="16" font-weight="650">PostgreSQL</text>
+  </g>
+</svg>

@@ -132,13 +132,8 @@ test("the static page offers one theme toggle and defaults to the system palette
   assert.match(css, /--color-bg:\s*light-dark\(/);
 });
 
-test("ambient motion has a labeled native pause control in the static export", () => {
-  const input = home().match(
-    /<label\b[^>]*>\s*(<input\b[^>]*>)\s*Pause ambient motion<\/label>/,
-  )?.[1];
-  assert.ok(input, "ambient motion needs a labeled pause control");
-  assert.match(input, /\btype="checkbox"/);
-  assert.doesNotMatch(input, /\bdisabled\b|\btabindex="-1"/i);
+test("ambient decoration adds no animation controls to the homepage", () => {
+  assert.doesNotMatch(home(), /Pause (?:ambient )?(?:motion|animation)/i);
 });
 
 test("the hero contains all three project statistics and the About deep link", () => {

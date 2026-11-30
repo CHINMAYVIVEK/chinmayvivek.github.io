@@ -52,19 +52,37 @@ test("back to top is an initially hidden icon control rather than a footer link"
   const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0];
   assert.ok(footer);
   assert.doesNotMatch(footer, /href="#top"|Back to top/i);
-  const controls = [...html.matchAll(/<button\b([^>]*\baria-label="Back to top"[^>]*)>([\s\S]*?)<\/button>/g)];
+  const controls = [
+    ...html.matchAll(
+      /<button\b([^>]*\baria-label="Back to top"[^>]*)>([\s\S]*?)<\/button>/g,
+    ),
+  ];
   assert.equal(controls.length, 1);
   assert.match(controls[0][1], /\bhidden(?:="")?(?=\s|$)/);
   assert.match(controls[0][2], /<svg\b[^>]*aria-hidden="true"/);
 });
 
 test("every project card has a distinct image included in the static export", () => {
-  const cards = new Map([...home().matchAll(/<article\b[^>]*\bid="project-([^" ]+)"[^>]*>([\s\S]*?)<\/article>/g)].map(([, slug, card]) => [slug, card]));
+  const cards = new Map(
+    [
+      ...home().matchAll(
+        /<article\b[^>]*\bid="project-([^" ]+)"[^>]*>([\s\S]*?)<\/article>/g,
+      ),
+    ].map(([, slug, card]) => [slug, card]),
+  );
   const sources = new Set<string>();
   for (const slug of [
-    "sumeru", "sentinel-vision", "live-class", "llm-system", "ml-platform",
-    "risk-assessment", "mobile-suite", "swift-school", "real-time-analytics-dashboard",
-    "trading-platform", "crypto-trading-bot",
+    "sumeru",
+    "sentinel-vision",
+    "live-class",
+    "llm-system",
+    "ml-platform",
+    "risk-assessment",
+    "mobile-suite",
+    "swift-school",
+    "real-time-analytics-dashboard",
+    "trading-platform",
+    "crypto-trading-bot",
   ]) {
     const card = cards.get(slug);
     assert.ok(card, `${slug}: missing card`);
@@ -82,16 +100,42 @@ test("every project card has a distinct image included in the static export", ()
 });
 
 test("the hero uses a transparent portrait included in the export", () => {
-  const hero = home().match(/<section\b[^>]*id="hero"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  const hero = home().match(
+    /<section\b[^>]*id="hero"[^>]*>[\s\S]*?<\/section>/,
+  )?.[0];
   assert.ok(hero);
   assert.match(hero, /<img\b[^>]*src="\/assets\/img\/hero-cutout\.webp"/);
   const portrait = readFileSync("out/assets/img/hero-cutout.webp");
   assert.equal(portrait.toString("ascii", 8, 16), "WEBPVP8X");
-  assert.ok(portrait[20] & 0x10, "the WebP must retain its transparency channel");
+  assert.ok(
+    portrait[20] & 0x10,
+    "the WebP must retain its transparency channel",
+  );
+});
+
+test("the static page offers one theme toggle and defaults to the system palette", () => {
+  const html = home();
+  assert.equal(
+    (html.match(/<button\b[^>]*aria-label="Switch color theme"/g) ?? []).length,
+    1,
+  );
+  assert.doesNotMatch(html, /aria-label="Use system theme"/);
+  assert.doesNotMatch(html, /<html\b[^>]*\bdata-theme=/);
+  assert.match(html, /<meta name="color-scheme" content="light dark"/);
+
+  const css = [
+    ...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g),
+  ]
+    .map(([, href]) => readFileSync(`out${href}`, "utf8"))
+    .join("\n");
+  assert.match(css, /color-scheme:\s*light dark/);
+  assert.match(css, /--color-bg:\s*light-dark\(/);
 });
 
 test("ambient motion has a labeled native pause control in the static export", () => {
-  const input = home().match(/<label\b[^>]*>\s*(<input\b[^>]*>)\s*Pause ambient motion<\/label>/)?.[1];
+  const input = home().match(
+    /<label\b[^>]*>\s*(<input\b[^>]*>)\s*Pause ambient motion<\/label>/,
+  )?.[1];
   assert.ok(input, "ambient motion needs a labeled pause control");
   assert.match(input, /\btype="checkbox"/);
   assert.doesNotMatch(input, /\bdisabled\b|\btabindex="-1"/i);
@@ -142,7 +186,10 @@ test("Trusted by logos have accessible names without visible captions", () => {
 
 test("services and tools are visible in separately labelled homepage regions", () => {
   const html = home();
-  const region = (id: string) => html.match(new RegExp(`<section\\b[^>]*id="${id}"[^>]*>[\\s\\S]*?</section>`))?.[0];
+  const region = (id: string) =>
+    html.match(
+      new RegExp(`<section\\b[^>]*id="${id}"[^>]*>[\\s\\S]*?</section>`),
+    )?.[0];
   const services = region("expertise");
   const stack = region("stack");
   assert.ok(services, "missing Services section");
@@ -157,7 +204,9 @@ test("services and tools are visible in separately labelled homepage regions", (
 });
 
 test("service cards do not link to project entries", () => {
-  const services = home().match(/<section\b[^>]*id="expertise"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  const services = home().match(
+    /<section\b[^>]*id="expertise"[^>]*>[\s\S]*?<\/section>/,
+  )?.[0];
   assert.ok(services, "missing Services section");
   assert.doesNotMatch(services, /href="#project-/);
 });
@@ -170,7 +219,9 @@ test("the removed career block leaves the client logos and Applied Lab in place"
 });
 
 test("Applied AI Lab presents its research tracks and methods without opening anything", () => {
-  const lab = home().match(/<section\b[^>]*id="research"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  const lab = home().match(
+    /<section\b[^>]*id="research"[^>]*>([\s\S]*?)<\/section>/,
+  )?.[1];
   assert.ok(lab, "missing lab");
   const tracks = [...lab.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)];
   assert.equal(tracks.length, 3);

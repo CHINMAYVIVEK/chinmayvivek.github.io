@@ -1,15 +1,19 @@
-export type Theme = "light" | "dark";
+const storageKey = "portfolio-theme";
 
-const THEME_STORAGE_KEY = "theme";
+export const themeInitScript = `(function(){try{
+  var saved=localStorage.getItem(${JSON.stringify(storageKey)});
+  if(saved==="light"||saved==="dark")document.documentElement.dataset.theme=saved;
+}catch(e){}})();`;
 
-/** Inline in <head> before paint to avoid flash */
-export const themeInitScript = `(function(){try{var k=${JSON.stringify(THEME_STORAGE_KEY)};var s=localStorage.getItem(k);var t=(s==="light"||s==="dark")?s:"light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();`;
-
-export function applyTheme(theme: Theme) {
-  document.documentElement.setAttribute("data-theme", theme);
+export function toggleTheme() {
+  const root = document.documentElement;
+  const current = root.dataset.theme;
+  const isDark = current === "dark" || (current !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const next = isDark ? "light" : "dark";
+  root.dataset.theme = next;
   try {
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    localStorage.setItem(storageKey, next);
   } catch {
-    /* ignore quota / private mode */
+    // The current page still switches when storage is unavailable.
   }
 }
